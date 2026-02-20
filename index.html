@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="kk" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>myteam - Talent</title>
+    <style>
+        :root {
+            --bg-deep: #012d32;
+            --bg-darker: #012529;
+            --bg-footer: #001619;
+            --accent-coral: #f67e7e;
+            --text-white: #ffffff;
+            --text-cyan: #79c8c7;
+        }
+
+        [data-theme="light"] {
+            --bg-deep: #f2f2f2;
+            --bg-darker: #ffffff;
+            --bg-footer: #e0e0e0;
+            --accent-coral: #d44444;
+            --text-white: #012d32;
+            --text-cyan: #2c6269;
+        }
+
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: 'Segoe UI', sans-serif; 
+        }
+        body { 
+            background-color: var(--bg-deep); 
+            color: var(--text-white); 
+            overflow-x: hidden; 
+        }
+        .container { 
+            max-width: 1110px; 
+            margin: 0 auto; 
+            padding: 0 20px; 
+            position: relative; 
+            z-index: 2; 
+        }
+        .nav-left {
+            display: flex;
+            align-items: center; 
+            gap: 80px; 
+        }
+
+       
+        nav {
+            display: flex;
+            gap: 10px; 
+            color: grey;
+
+        }
+
+        nav a {
+            color: var(--text-white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-coral); 
+        }
+        .navbar { 
+            padding: 40px 0; 
+        }
+        .navbar .container { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+        }
+        .logo { 
+            font-size: 40px; 
+            font-weight: bold; 
+        }
+        nav a { 
+            color: var(--text-white); 
+            text-decoration: none; 
+            margin-left: 40px; 
+            font-weight: 600; 
+        }
+        .btn-outline { 
+            background: transparent; 
+            border: 2px solid var(--text-white); 
+            color: var(--text-white); 
+            padding: 10px 32px; 
+            border-radius: 25px; 
+            cursor: pointer; 
+            transition: 0.3s; 
+            font-weight: 600; 
+        }
+        .btn-outline:hover { 
+            background: var(--text-white); 
+            color: #012d32; 
+        }
+        .btn-theme { 
+            background: var(--accent-coral); 
+            border: none; 
+            color: white; 
+            padding: 10px 20px; 
+            border-radius: 25px; 
+            margin-left: 10px; 
+            cursor: pointer; 
+            font-weight: 600; 
+        }
+
+       
+        .hero { 
+            padding: 80px 0 150px; 
+            position: relative; 
+        }
+        .hero-grid { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 30px; 
+        }
+        h1 { 
+            font-size: 100px; 
+            line-height: 0.9; 
+            font-weight: bold; 
+        }
+        h1 span { 
+            color: var(--accent-coral); 
+        }
+        .hero-content { 
+            padding-top: 45px; 
+        }
+        .divider { 
+            width: 50px; 
+            height: 4px; 
+            background: var(--text-cyan); 
+            margin-bottom: 50px; 
+        }
+        .hero-content p { 
+            font-size: 18px; 
+            line-height: 1.6; 
+            max-width: 450px; 
+        }
+
+        
+        .features { 
+            background-color: var(--bg-darker); 
+            padding: 140px 0; 
+            position: relative; 
+        }
+        .features-grid { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr;
+             gap: 80px; 
+        }
+        .divider-small { 
+            width: 50px; 
+            height: 4px; 
+            background: var(--accent-coral); 
+            margin-bottom: 54px; 
+        }
+        h2 { 
+            font-size: 48px; 
+            line-height: 1.1; 
+        }
+        .feature-item { 
+            display: flex; 
+            gap: 24px; 
+            margin-bottom: 32px; 
+            align-items: flex-start; 
+        }
+        .feature-text h3 { 
+            color: var(--accent-coral); 
+            margin-bottom: 8px; 
+            font-size: 18px; 
+            font-weight: bold; 
+        }
+        .feature-text p { 
+            opacity: 0.8; 
+            line-height: 1.6; 
+            font-size: 15px; 
+        }
+        .icon-box img { 
+            width: 72px; 
+            height: 72px; 
+            object-fit: contain; 
+        }
+
+        
+        .testimonials { 
+            padding: 140px 0; 
+            background-color: var(--bg-deep); 
+            text-align: center; 
+            position: relative; 
+        }
+        .section-title { 
+            font-size: 48px; 
+            max-width: 930px; 
+            margin: 0 auto 80px; 
+            line-height: 1.1; 
+        }
+        .section-title span { 
+            color: var(--text-cyan); 
+        }
+        .testimonials-grid { 
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 30px; 
+        }
+        .testimonial-card { 
+            position: relative; 
+            z-index: 2; 
+        }
+        .testimonial-card p { 
+            font-size: 15px; 
+            line-height: 1.8; 
+            margin-bottom: 24px; 
+            font-style: italic; 
+        }
+        .testimonial-card h4 { 
+            color: var(--text-cyan); 
+            font-size: 18px; 
+            margin-bottom: 5px; 
+        }
+        .testimonial-card small { 
+            opacity: 0.8; 
+            display: block; 
+            margin-bottom: 16px; 
+        }
+        .avatar-box { 
+            width: 62px; 
+            height: 62px; 
+            border: 2px solid #c4fffe; 
+            border-radius: 50%; 
+            margin: 0 auto; 
+            overflow: hidden; 
+        }
+        .avatar-box img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+        }
+
+       
+        .cta { 
+            background-color: var(--accent-coral); 
+            padding: 76px 0; 
+            position: relative; 
+            overflow: hidden; 
+        }
+        .cta-flex { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+        }
+        .cta h2 { 
+            color: var(--bg-darker); 
+            font-size: 48px; 
+        }
+        .btn-dark { 
+            background: transparent; 
+            border: 2px solid var(--bg-darker); 
+            color: var(--bg-darker); 
+            padding: 12px 32px; 
+            border-radius: 25px; 
+            font-weight: bold; 
+            cursor: pointer; 
+            transition: 0.3s; 
+        }
+        .btn-dark:hover { 
+            background: var(--bg-darker); 
+            color: white; 
+        }
+
+        
+        footer { 
+            background-color: var(--bg-footer); 
+            padding: 80px 0; 
+        }
+        .footer-grid { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr 1fr; 
+            gap: 30px; 
+        }
+        .footer-nav { 
+            margin-top: 25px; 
+        }
+        .footer-nav a { 
+            color: var(--text-white); 
+            text-decoration: none; 
+            margin-right: 30px; 
+            font-weight: 600; 
+        }
+        .footer-address { 
+            opacity: 0.6; 
+            line-height: 1.6; 
+            font-style: normal; 
+            font-size: 15px; 
+        }
+        .footer-social { 
+            text-align: right; 
+        }
+        .social-icons { 
+            margin-bottom: 30px; 
+        }
+        .social-icons span img { 
+            width: 24px; 
+            height: 24px; 
+            margin-left: 16px; 
+            cursor: pointer; 
+        }
+
+        
+        .shape { 
+            position: absolute; 
+            pointer-events: none; 
+            z-index: 1; 
+        }
+        .shape img { 
+            display: block; 
+            width: 100%; 
+            height: auto;
+            overflow: hidden; 
+        }
+
+        .hero-left-shape { 
+            width: 200px; 
+            top: 100px; 
+            left: -100px; 
+        }
+        .hero-right-shape { 
+            width: 358px; 
+            bottom: 0; 
+            right: 0; 
+        }
+        .features-side-shape { 
+            width: 200px; 
+            bottom: 0; 
+            right: 0px; 
+            overflow: hidden;
+        }
+        .quotes-top-left { 
+            margin-left: -200px;
+            margin-top: -140px; 
+        }
+        .testimonials-bottom-right {  
+            bottom: 0; 
+            right: 0; 
+        }
+        .cta-left-shape { 
+            width: 200px; 
+            bottom: 0; 
+            left: 0; 
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container">
+            <div class="nav-left">
+                <div class="logo">myteam</div>
+                <nav>
+                    <a href="#">home</a>
+                    <a href="#">about</a>
+                </nav>
+            </div>
+            <div class="nav-right">
+                <a href="contact.html"><button class="btn-outline">contact us</button></a>
+                <button id="theme-toggle" class="btn-theme">Light Mode</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="shape hero-left-shape"><img src="bg-pattern-home-1.svg" alt=""></div>
+        
+        <div class="container hero-grid">
+            <h1>Find the <br>best <span>talent</span></h1>
+            <div class="hero-content">
+                <div class="divider"></div>
+                <p>Finding the right people and building high performing teams can be hard. Most companies aren’t tapping into the abundance of global talent. We’re about to change that.</p>
+            </div>
+        </div>
+        <div class="shape hero-right-shape"><img src="bg-pattern-home-2.svg" alt=""></div>
+    </section>
+
+    <section class="features">
+        <div class="container features-grid">
+            <div class="features-title">
+                <div class="divider-small"></div>
+                <h2>Build & manage distributed teams like no one else.</h2>
+            </div>
+            <div class="features-list">
+                <div class="feature-item">
+                    <div class="icon-box"><img src="icon-person.svg" alt=""></div>
+                    <div class="feature-text">
+                        <h3>Experienced Individuals</h3>
+                        <p>Our network is made up of highly experienced professionals who are passionate about what they do.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="icon-box"><img src="icon-cog.svg" alt=""></div>
+                    <div class="feature-text">
+                        <h3>Easy to Implement</h3>
+                        <p>Our processes have been refined over years of implementation meaning our teams always deliver.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="icon-box"><img src="icon-chart.svg" alt=""></div>
+                    <div class="feature-text">
+                        <h3>Enhanced Productivity</h3>
+                        <p>Our customized platform with in-built analytics helps you manage your distributed teams.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="shape features-side-shape"><img src="bg-pattern-home-3.svg" ></div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <div class="shape quotes-top-left"><img src="bg-pattern-home-4-about-3.svg " alt=""></div>
+            
+            <h2 class="section-title">Delivering real results for top companies. Some of our <span>success stories.</span></h2>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p>“The team perfectly fit the specialized skill set required. They focused on the most essential features helping us launch the platform eight months faster than planned.”</p>
+                    <h4>Kady Baker</h4>
+                    <small>Product Manager at Bookmark</small>
+                    <div class="avatar-box"><img src="avatar-kady.jpg" alt=""></div>
+                </div>
+                <div class="testimonial-card">
+                    <p>“We needed to automate our entire onboarding process. The team came in and built out the whole journey. Since going live, user retention has gone through the roof!”</p>
+                    <h4>Alysha Reese</h4>
+                    <small>Founder of Manage</small>
+                    <div class="avatar-box"><img src="avatar-aiysha.jpg" alt=""></div>
+                </div>
+                <div class="testimonial-card">
+                    <p>“Amazing. Our team helped us build an app that delivered a new experience for hiring a physio. The launch was an instant success with 100k downloads in the first month.”</p>
+                    <h4>Arthur Clarke</h4>
+                    <small>Co-founder of MyPhysio</small>
+                    <div class="avatar-box"><img src="avatar-arthur.jpg" alt=""></div>
+                </div>
+            </div>
+        </div>
+        <div class="shape testimonials-bottom-right"><img src="bg-pattern-home-5.svg" alt=""></div>
+    </section>
+
+    <section class="cta">
+        <div class="container cta-flex">
+            <h2>Ready to get started?</h2>
+            <button class="btn-dark">contact us</button>
+        </div>
+        <div class="shape cta-left-shape"><img src="bg-pattern-home-6-about-5.svg" alt=""></div>
+    </section>
+
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <div class="logo">myteam</div>
+                <nav class="footer-nav">
+                    <a href="#">home</a>
+                    <a href="#">about</a>
+                </nav>
+            </div>
+            <div class="footer-address">
+                <p>987 Hillcrest Lane<br>Irvine, CA<br>California 92714<br>Call Us: 949-833-7432</p>
+            </div>
+            <div class="footer-social">
+                <div class="social-icons">
+                    <span><img src="icon-facebook.svg" alt=""></span> 
+                    <span><img src="icon-pinterest.svg" alt=""></span> 
+                    <span><img src="icon-twitter.svg" alt=""></span>
+                </div>
+                <p>Copyright 2020. All Rights Reserved</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const btn = document.getElementById('theme-toggle');
+        btn.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            btn.textContent = newTheme === 'dark' ? 'Light Mode' : 'Dark Mode';
+        });
+    </script>
+</body>
+</html>

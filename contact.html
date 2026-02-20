@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="kk" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - myteam</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+
+        .nav-left {
+            display: flex;
+            align-items: center; 
+            gap: 80px; 
+        }
+        nav {
+            display: flex;
+            gap: 10px; 
+            color: grey;
+
+        }
+
+        nav a {
+            color: var(--text-white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-coral);
+        }
+        .contact-section {
+            padding: 80px 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+            align-items: start;
+        }
+
+        .contact-info h1 {
+            font-size: 64px;
+            margin-bottom: 32px;
+        }
+
+        .contact-info h2 {
+            color: var(--accent-coral);
+            font-size: 32px;
+            margin-bottom: 40px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .contact-item .icon-box {
+            width: 72px;
+            height: 72px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .contact-form input, .contact-form textarea {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--text-white);
+            padding: 16px;
+            color: white;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .contact-form input:focus, .contact-form textarea:focus {
+            border-bottom: 1px solid var(--text-cyan);
+        }
+
+        .contact-form .error {
+            color: var(--accent-coral);
+            font-size: 12px;
+            font-style: italic;
+            margin-top: -15px;
+            display: none;
+        }
+
+        .btn-submit {
+            align-self: flex-start;
+            background: var(--text-white);
+            color: var(--bg-deep);
+            padding: 12px 32px;
+            border-radius: 25px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover {
+            background: var(--text-cyan);
+            color: white;
+        }
+        .icon-box img { 
+            width: 72px; 
+            height: 72px; 
+            object-fit: contain; 
+        }
+        
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container">
+            <div class="nav-left">
+                <div class="logo">myteam</div>
+                <nav>
+                    <a href="index.html">home</a>
+                    <a href="#">about</a>
+                </nav>
+            </div>
+            <div class="nav-right">
+                <button id="theme-toggle" class="btn-theme">Light Mode</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container contact-section">
+        <div class="contact-info">
+            <h1>Contact</h1>
+            <h2>Ask us about</h2>
+            
+            <div class="contact-item">
+                <div class="icon-box"><img src="icon-person.svg" alt=""></div>
+                <p>The quality of our talent pool</p>
+            </div>
+            <div class="contact-item">
+                <div class="icon-box"><img src="icon-cog.svg" alt=""></div>
+                <p>Usage & implementation of our software</p>
+            </div>
+            <div class="contact-item">
+                <div class="icon-box"><img src="icon-chart.svg" alt=""></div>
+                <p>How we help drive innovation</p>
+            </div>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+            <input type="text" id="name" placeholder="Name" required>
+            <p class="error" id="nameError">This field is required</p>
+
+            <input type="email" id="email" placeholder="Email Address" required>
+            <p class="error" id="emailError">Please use a valid email</p>
+
+            <input type="text" id="company" placeholder="Company Name">
+            <input type="text" id="title" placeholder="Title">
+
+            <textarea id="message" rows="4" placeholder="Message"></textarea>
+            <p class="error" id="msgError">This field is required</p>
+
+            <button type="submit" class="btn-submit">submit</button>
+        </form>
+    </div>
+
+   
+    
+
+    <script>
+        
+        const btn = document.getElementById('theme-toggle');
+        btn.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            btn.textContent = newTheme === 'dark' ? 'Light Mode' : 'Dark Mode';
+        });
+
+        
+        const form = document.getElementById('contactForm');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            let hasError = false;
+
+            const fields = ['name', 'email', 'message'];
+            fields.forEach(id => {
+                const input = document.getElementById(id);
+                const error = document.getElementById(id + 'Error');
+                if (input && input.value.trim() === "") {
+                    if(error) error.style.display = 'block';
+                    hasError = true;
+                } else {
+                    if(error) error.style.display = 'none';
+                }
+            });
+
+            if (!hasError) {
+                alert("Рахмет! Сіздің сұранысыңыз жіберілді.");
+                form.reset();
+            }
+        });
+    </script>
+</body>
+</html>
